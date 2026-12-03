@@ -1,0 +1,77 @@
+﻿<html xmlns="http://www.w3.org/1999/xhtml">
+    <head><title>Home</title>
+    <style>
+        table {
+            margin: 50px;
+            border: 1px solid black;
+            border-collapse: collapse; /* Removes gaps between cell borders */
+        }
+
+        th, td {
+            border-right: 1px solid black; /* Adds the vertical column line */
+            padding: 8px;
+        }
+    </style>
+    
+    
+    </head>
+    <body>
+
+        <h1>this is my home page</h1>
+
+        <p>click here for signup the user</p>
+    <a href="http://localhost:5084/Home/signup">SignUP</a>
+
+
+    <p>click here for Delete the user</p>
+    <a href="http://localhost:5084/Home/DeleteCustomers">SignUP</a>
+
+
+
+    >click here for Edit the user INFO</p>
+    <a href="http://localhost:5084/Home/EditCustomerInfo">SignUP</a>
+
+    @* <table style="margin:50px border:solid "> *@
+
+    @* //<table style="margin: 50px; border: 1px solid black;"> *@
+
+        <table>
+    <tr>
+            <td>ID</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Mob</td>
+            <td>Password</td> 
+
+            <td>Edit customer</td>
+            <td>Delete customer</td>
+
+    </tr>
+
+    
+        @foreach(var cus in Model){
+
+            <tr>
+                <td>@cus.Id</td>
+                <td>@cus.Name</td>
+                <td>@cus.Email</td>
+                <td>@cus.Number</td>
+                <td>@cus.Password</td>
+                <td>
+                    <a href="/Home/EditCustomerInfo/@cus.Id"
+                       class="btn btn-warning">Edit</a>
+                </td>
+                <td>
+                    <a href="/Home/DeleteCustomer/@cus.Id"
+                       class="btn btn-danger">Delete</a>
+                </td>
+                </tr>
+        }
+        
+    
+</table>
+
+
+
+    </body>
+</html>
